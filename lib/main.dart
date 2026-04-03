@@ -81,7 +81,7 @@ class _AppRootState extends State<AppRoot> {
     final auth = context.watch<AuthProvider>();
 
     if (auth.isLoggedIn) {
-      return const HomeScreen();
+      return HomeScreen(key: ValueKey(auth.currentUser!.id));
     }
     return const LoginScreen();
   }

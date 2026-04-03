@@ -22,13 +22,15 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
-  bool _initialized = false;
+  String? _lastLoadedUserId;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_initialized) {
-      _initialized = true;
+    final auth = context.read<AuthProvider>();
+    final currentUserId = auth.currentUser?.id;
+    if (currentUserId != null && currentUserId != _lastLoadedUserId) {
+      _lastLoadedUserId = currentUserId;
       WidgetsBinding.instance.addPostFrameCallback((_) => _loadData());
     }
   }
